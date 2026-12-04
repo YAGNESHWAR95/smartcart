@@ -1,0 +1,41 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: smartcart-backend
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/smartcart}
+      auto-index-creation: true
+  ai:
+    openai:
+      api-key: ${GEMINI_API_KEY:${GOOGLE_API_KEY:${SPRING_AI_OPENAI_API_KEY:not-configured}}}
+      base-url: ${SPRING_AI_OPENAI_BASE_URL:https://generativelanguage.googleapis.com/v1beta/openai}
+      chat:
+        completions-path: ${SPRING_AI_OPENAI_COMPLETIONS_PATH:/chat/completions}
+        options:
+          model: ${SPRING_AI_OPENAI_CHAT_MODEL:gemini-2.5-flash}
+          temperature: 0.2
+
+smartcart:
+  mongodb:
+    transactions-enabled: ${MONGODB_TRANSACTIONS_ENABLED:false}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  jwt:
+    secret: ${JWT_SECRET:SmartCartDevSecretKeyChangeMeInProduction2026ForHS256Security}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  seed:
+    enabled: ${SMARTCART_SEED_SAMPLE_DATA:true}
+    admin-email: ${SMARTCART_ADMIN_EMAIL:admin@smartcart.com}
+    admin-password: ${SMARTCART_ADMIN_PASSWORD:Admin@12345}
+  ai:
+    max-message-length: 500
+    rate-limit-per-minute: 20
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
